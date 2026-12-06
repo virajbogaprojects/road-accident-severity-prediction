@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  	<title>Accident Prediction</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/css/style.css') }}">
+
+	</head>
+	<body>
+		<div class="container">
+			<div class="row justify-content-center">
+				<div class="col-md-6 text-center mb-5">
+					<h2 class="heading-section">Accident Prediction</h2>
+				</div>
+			</div>
+			<div class="row justify-content-center">
+				<div class="col-md-12">
+					<div class="wrapper">
+						<div class="row no-gutters">
+							<div class="col-lg-8 col-md-7 d-flex align-items-stretch">
+								<div class="contact-wrap w-100 p-md-5 p-4">
+									<h3 class="mb-4">Input Values</h3>
+									<div id="form-message-warning" class="mb-4"></div> 
+				      				<form action="{{ url_for('main') }}" method="POST" id="contactForm" name="contactForm" class="contactForm">
+										<div class="row">
+											<div class="col-md-12">
+												<div class="form-group">
+													<label class="label" for="name">Day of week</label>
+													<select class="form-control" id="name" name="day_of_week" type="number" required>
+														<option value=0>Sunday</option>
+														<option value=1>Monday</option>
+														<option value=2>Tuesday</option>
+														<option value=3>Wednesday</option>
+														<option value=4>Thursday</option>
+														<option value=5>Friday</option>
+														<option value=6>Saturday</option>
+													</select>
+												</div>
+											</div>
+
+											<div class="col-md-6"> 
+												<div class="form-group">
+													<label class="label" for="latitude">Latitude</label>
+													<input name="latitude" type="number" step=0.000001 id="latitude" class="form-control" required placeholder="Latitude">
+												</div>
+											</div>
+
+											<div class="col-md-6"> 
+												<div class="form-group">
+													<label class="label" for="longitude">Longitude</label>
+													<input name="longitude" type="number" step=0.000001 id="longitude" class="form-control" required placeholder="Longitude">
+												</div>
+											</div>
+
+											<div class="col-md-12">
+												<div class="form-group">
+													<label class="label" for="rtype">Road Type</label>
+													<select name="road_type" type="number" required id="rtype" class="form-control">
+														<option value=0>Single Carriageway</option>
+														<option value=1>Roundabout</option>
+														<option value=2>Others</option>
+													</select>
+												</div>
+											</div>
+
+											<div class="col-md-12">
+												<div class="form-group">
+													<label class="label" for="vtype">Vehicle Type</label>
+													<select name="vehicle_type" type="number" required id="vtype" class="form-control">
+														<option value=0>Car</option>
+														<option value=1>Goods Vehicle</option>
+														<option value=2>Motor Cycle</option>
+														<option value=3>Bus</option>
+														<option value=4>Others</option>
+													</select>
+												</div>
+											</div>
+
+											<div class="col-md-12">
+												<div class="form-group">
+													<label class="label" for="speed">Speed</label>
+													<input class="form-control" name="speed_limit" type="number" required id="speed" placeholder="Speed">
+												</div>
+											</div>
+
+											<div class="col-md-12">
+												<div class="form-group">
+													<input type="submit" value="Submit" class="btn btn-primary">
+													<div class="submitting"></div>
+												</div>
+											</div>
+										</div>
+									</form>
+								</div>
+							</div>
+
+							<div class="col-lg-4 col-md-5 d-flex align-items-stretch">
+								<div class="info-wrap bg-primary w-100 p-md-5 p-4">
+									<h3>Predicted Result</h3>
+									
+				        	    	<div class="dbox w-100 d-flex align-items-center">
+				        	    		{% if result is none %}
+			                              <p style="font-size:25px">No result yet</p>
+			                            {% elif result == "invalid" %}
+			                              <p style="font-size:30px; color:yellow">Invalid Speed</p>
+			                            {% elif result == 1 %}
+			                              <p style="font-size:30px; color:red">Serious Accident may occur</p>
+			                            {% else %}
+			                              <p style="font-size:30px; color:lightgreen">Accident is not serious</p>
+			                            {% endif %}
+				        	    	</div>
+			                    </div>
+							</div>
+
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	<script src="js/jquery.min.js"></script>
+	<script src="js/popper.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/jquery.validate.min.js"></script>
+	<script src="js/main.js"></script>
+
+	</body>
+</html>

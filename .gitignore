@@ -1,0 +1,8 @@
+.ipynb_checkpoints/
+__pycache__/
+
+webapp/myenv/
+webapp.zip
+
+data/Accident_Information.csv
+data/Vehicle_Information.csv
